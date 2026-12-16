@@ -83,8 +83,8 @@ export function Hero() {
         </h1>
         <p className="hero__class reveal"><span className="pixel muted">CLASS:</span> <RotatingRole /></p>
         <p className="hero__lead reveal">
-          I'm a software developer / game programmer who loves design just as much. I build the engines and AI underneath a game,
-          then fuss over the levels, combat and little moments that make it <em>fun</em>.
+          I'm a game designer who codes. I design the core loops, combat, levels and story beats that make a game <em>fun</em>,
+          then build them myself, from gameplay systems and game AI down to custom C++ engines.
         </p>
         <div className="hero__cta reveal">
           <a className="btn btn--start" href="#games"><span className="pixel">▶</span> Press start</a>
@@ -159,18 +159,81 @@ function SectionHead({ world, title, sub }) {
   );
 }
 
+// Screenshots dealt out like a hand of cards. Hover or tap one to pull it to the front.
+function CardFan({ items }) {
+  const [active, setActive] = useState(0);
+  const mid = (items.length - 1) / 2;
+  return (
+    <div className="fan">
+      <div className="fan__deck">
+        {items.map((g, i) => (
+          <button
+            key={g.src}
+            type="button"
+            className={`fan__card ${i === active ? "is-on" : ""}`}
+            style={{ "--d": i - mid, "--z": i === active ? 20 : items.length - i }}
+            onMouseEnter={() => setActive(i)}
+            onFocus={() => setActive(i)}
+            onClick={() => setActive(i)}
+            aria-pressed={i === active}
+            aria-label={g.caption}
+          >
+            <img src={g.src} alt="" loading="lazy" decoding="async" />
+          </button>
+        ))}
+      </div>
+      <p className="fan__caption" aria-live="polite">
+        <span className="pixel">{active + 1}/{items.length}</span> {items[active].caption}
+      </p>
+    </div>
+  );
+}
+
+// A tool or system inside a featured game, shown under its case study
+function Spotlight({ s }) {
+  return (
+    <details className="spotlight">
+      <summary className="spotlight__summary">
+        <span className="spotlight__label pixel">{s.label}</span>
+        <span className="spotlight__title">{s.title}</span>
+        <span className="spotlight__text">{s.text}</span>
+        <span className="spotlight__toggle pixel" aria-hidden="true"><i>▼</i></span>
+      </summary>
+      <div className="spotlight__body">
+      <ul className="case__list spotlight__points">{s.points.map((t) => <li key={t}>{t}</li>)}</ul>
+      {s.image && (
+        <figure className="spotlight__editor">
+          <a href={s.full || s.image} target="_blank" rel="noreferrer" aria-label={`Open full size: ${s.imageCaption}`}>
+            <img src={s.image} alt={s.imageCaption} loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{s.imageCaption}</figcaption>
+        </figure>
+      )}
+      {s.video && (
+        <figure className="spotlight__phone">
+          <Media image={s.poster} video={s.video} alt={s.videoCaption} className="spotlight__media" />
+          <figcaption>{s.videoCaption}</figcaption>
+        </figure>
+      )}
+      </div>
+    </details>
+  );
+}
+
 /* ---------------- Featured games ---------------- */
 export function Featured() {
   return (
     <section className="section" id="games">
       <div className="wrap">
-        <SectionHead world="WORLD 1 · FEATURED" title="Games I've helped bring to life" sub="What I designed, what I coded, and what each game was about." />
+        <SectionHead world="WORLD 1 · FEATURED" title="Games I've helped bring to life" sub="The idea behind each game, what I designed, and what I coded to make it work." />
         <div className="cases">
           {featured.map((p, i) => (
             <article key={p.id} className={`case case--${p.color} reveal ${i % 2 ? "case--flip" : ""}`}>
               <div className="case__visual">
                 <span className="case__level pixel">LV.{i + 1}</span>
-                <Media image={p.image} video={p.video} alt={`${p.title} preview`} className="case__media" />
+                {p.image
+                  ? <Media image={p.image} video={p.video} alt={`${p.title} preview`} className="case__media" />
+                  : <div className="case__media case__media--empty pixel">COMING SOON</div>}
               </div>
               <div className="case__body">
                 <p className="case__tagline">{p.tagline}</p>
@@ -195,6 +258,8 @@ export function Featured() {
                 <Tags items={p.tech} />
                 <Links links={p.links} />
               </div>
+              {p.gallery?.length > 0 && <CardFan items={p.gallery} />}
+              {p.spotlight && <Spotlight s={p.spotlight} />}
             </article>
           ))}
         </div>
@@ -207,7 +272,7 @@ export function Featured() {
 export function Projects() {
   const [cat, setCat] = useState("All");
   const [active, setActive] = useState(null);
-  const list = projects.filter((p) => cat === "All" || p.category === cat);
+  const list = projects.filter((p) => cat === "All" || p.category === cat || p.also?.includes(cat));
 
   useEffect(() => {
     if (!active) return;
@@ -324,13 +389,13 @@ export function About() {
         <div className="about">
           <div className="about__text reveal">
             <p className="about__big">
-              I'm Johny, a software/game developer from Singapore studying Interactive Media &amp; Game Development at
+              I'm Johny, a game designer and programmer from Singapore studying Interactive Media &amp; Game Development at
               DigiPen / SIT.
             </p>
             <p>
-              I've been making various softwares and games for 6+ years in C, C++ and C#, in Unity, Unreal and engines I've built with
-              my teammates. I love both the technical and design side, but what really gets me going is the moment a system
-              clicks and the game becomes <em>ALIVE</em>.
+              I've been making games and software for 6+ years in C, C++ and C#, in Unity, Unreal and engines I've built with
+              my teammates. Design is where I start and code is how I make it real, and what really gets me going is the moment
+              a system clicks and the game becomes <em>ALIVE</em>.
             </p>
             <p>
               I'm happiest working between programmers, artists and designers, and I've led teams of up to
@@ -353,7 +418,7 @@ export function About() {
               </div>
             </div>
             <div className="sheet__row"><span className="pixel muted">NAME</span><span>{profile.fullName}</span></div>
-            <div className="sheet__row"><span className="pixel muted">CLASS</span><span>Programmer / Designer / Leader</span></div>
+            <div className="sheet__row"><span className="pixel muted">CLASS</span><span>Designer / Programmer / Leader</span></div>
             <div className="sheet__row"><span className="pixel muted">GUILD</span><span>DigiPen · SIT</span></div>
             <div className="sheet__row"><span className="pixel muted">HOME</span><span>{profile.location}</span></div>
             <div className="sheet__row"><span className="pixel muted">LANG</span><span>English · Mandarin</span></div>
@@ -384,7 +449,7 @@ export function Contact() {
         <p className="world pixel">NEW CHALLENGER APPROACHING</p>
         <h2 className="contact__title">Join my party?</h2>
         <p className="contact__lead">
-          Need someone to build the systems, make the game fun, or both? I'd love to hear about it.
+          Need someone to design the fun, build the systems, or both? I'd love to hear about it.
         </p>
         <div className="contact__actions">
           <a className="btn btn--start" href={`mailto:${profile.email}`}>Say hi ✉</a>
