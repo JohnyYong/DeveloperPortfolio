@@ -189,6 +189,28 @@ function CardFan({ items }) {
   );
 }
 
+// The decision behind a project, with the technical details kept separate.
+function DesignStory({ story }) {
+  if (!story) return null;
+  return (
+    <section className="design-story">
+      <h4 className="design-story__title">{story.title}</h4>
+      <dl className="design-story__steps">
+        {[
+          ["Challenge", story.challenge],
+          ["What I did", story.approach],
+          ["Outcome", story.outcome],
+        ].map(([label, text]) => (
+          <div key={label}>
+            <dt>{label}</dt>
+            <dd>{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
 // A tool or system inside a featured game, shown under its case study
 function Spotlight({ s }) {
   return (
@@ -200,7 +222,13 @@ function Spotlight({ s }) {
         <span className="spotlight__toggle pixel" aria-hidden="true"><i>▼</i></span>
       </summary>
       <div className="spotlight__body">
-      <ul className="case__list spotlight__points">{s.points.map((t) => <li key={t}>{t}</li>)}</ul>
+      <div className="spotlight__points">
+        <DesignStory story={s.story} />
+        <details className="project-details">
+          <summary>Tool features</summary>
+          <ul className="case__list">{s.points.map((t) => <li key={t}>{t}</li>)}</ul>
+        </details>
+      </div>
       {s.image && (
         <figure className="spotlight__editor">
           <a href={s.full || s.image} target="_blank" rel="noreferrer" aria-label={`Open full size: ${s.imageCaption}`}>
@@ -225,7 +253,7 @@ export function Featured() {
   return (
     <section className="section" id="games">
       <div className="wrap">
-        <SectionHead world="WORLD 1 · FEATURED" title="Games I've helped bring to life" sub="The idea behind each game, what I designed, and what I coded to make it work." />
+        <SectionHead world="WORLD 1 · FEATURED" title="Games I've helped bring to life" sub="The challenges behind each game, the decisions we made, and what I built." />
         <div className="cases">
           {featured.map((p, i) => (
             <article key={p.id} className={`case case--${p.color} reveal ${i % 2 ? "case--flip" : ""}`}>
@@ -243,18 +271,22 @@ export function Featured() {
                 </ul>
                 <p className="case__idea">{p.idea}</p>
                 <p className="case__role"><span className="pixel">ROLE</span> {p.role}</p>
-                <div className="case__split">
-                  {p.design.length > 0 && (
+                <DesignStory story={p.story} />
+                <details className="project-details">
+                  <summary>Design &amp; code details</summary>
+                  <div className="case__split">
+                    {p.design.length > 0 && (
+                      <div>
+                        <h4 className="split__head split__head--pink pixel">✦ Design</h4>
+                        <ul className="case__list">{p.design.map((c) => <li key={c}>{c}</li>)}</ul>
+                      </div>
+                    )}
                     <div>
-                      <h4 className="split__head split__head--pink pixel">✦ Design</h4>
-                      <ul className="case__list">{p.design.map((c) => <li key={c}>{c}</li>)}</ul>
+                      <h4 className="split__head split__head--cyan pixel">⌨ Code</h4>
+                      <ul className="case__list">{p.code.map((c) => <li key={c}>{c}</li>)}</ul>
                     </div>
-                  )}
-                  <div>
-                    <h4 className="split__head split__head--cyan pixel">⌨ Code</h4>
-                    <ul className="case__list">{p.code.map((c) => <li key={c}>{c}</li>)}</ul>
                   </div>
-                </div>
+                </details>
                 <Tags items={p.tech} />
                 <Links links={p.links} />
               </div>
@@ -333,7 +365,15 @@ export function Projects() {
               <p className={`card__cat pixel card__cat--${catColor(active.category)}`}>{active.category}{active.period ? ` · ${active.period}` : ""}</p>
               <h3 className="case__title">{active.title}</h3>
               <p className="case__idea">{active.summary}</p>
-              <ul className="case__list">{active.details.map((d) => <li key={d}>{d}</li>)}</ul>
+              <DesignStory story={active.story} />
+              {active.story ? (
+                <details className="project-details">
+                  <summary>Project details</summary>
+                  <ul className="case__list">{active.details.map((d) => <li key={d}>{d}</li>)}</ul>
+                </details>
+              ) : (
+                <ul className="case__list">{active.details.map((d) => <li key={d}>{d}</li>)}</ul>
+              )}
               {active.note && <p className="modal__note"><span className="pixel">NOTE</span> {active.note}</p>}
               <Tags items={active.tech} />
               {active.links.length > 0 && <Links links={active.links} />}
@@ -447,7 +487,7 @@ export function Contact() {
     <section className="contact" id="contact">
       <div className="wrap contact__inner reveal">
         <p className="world pixel">NEW CHALLENGER APPROACHING</p>
-        <h2 className="contact__title">Join my party?</h2>
+        <h2 className="contact__title">May I join your party?</h2>
         <p className="contact__lead">
           Need someone to design the fun, build the systems, or both? I'd love to hear about it.
         </p>

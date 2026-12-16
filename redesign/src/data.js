@@ -71,6 +71,12 @@ export const pillars = [
 export const featured = [
   {
     id: "sdd",
+    story: {
+      title: "Making understanding part of the gameplay",
+      challenge: "For the game jam, we had to turn a theme about preventing radicalisation into a game, rather than simply telling the player what the right answer was.",
+      approach: "The seven-day schedule and limited actions make players choose who to help. Debates can change the town's hidden Extremism, which affects the enemies in the dungeon. Town Whispers give the player a way to read that change without showing a number.",
+      outcome: "We released the game on itch.io. I worked on the town traversal, dialogue and debate interfaces and three character routes, bringing the choices and their consequences into the playable build.",
+    },
     title: "Seven Days til Dawn",
     color: "pink",
     tagline: "Narrative RPG about radicalisation · Game jam",
@@ -103,6 +109,12 @@ export const featured = [
   },
   {
     id: "grabity",
+    story: {
+      title: "Developing the game while building its engine",
+      challenge: "With nine people working on a survival game and a custom C++ engine at the same time, we had to balance gameplay development with the systems needed to support it.",
+      approach: "As Product Manager, I owned our roadmap, scope and milestones while helping lead gameplay development. I also built core engine systems and documented them so that the engine was easier for the team to work with.",
+      outcome: "The result is a physics-driven survival game running on our own engine, with a working editor, audio and entity systems, and documentation that can be viewed online.",
+    },
     title: "Grabity",
     color: "yellow",
     tagline: "Physics-driven top-down survival",
@@ -128,6 +140,12 @@ export const featured = [
   },
   {
     id: "jlptquest",
+    story: {
+      title: "Making mistakes useful, not discouraging",
+      challenge: "As someone learning Japanese, I wanted grammar practice to feel like playing an RPG rather than answering a quiz. The difficult part was keeping combat interesting without making beginners afraid to get an answer wrong.",
+      approach: "A correct answer lets the companion attack. A wrong answer opens a teach card instead of directly costing HP, but brings the enemy's attack closer so the decision still matters. Spaced review brings missed grammar points back in later fights, and the difficulty tiers change the number of choices.",
+      outcome: "A playable Alpha 1.0 with seven floors, three difficulty tiers and both attack and parry turns. The learning happens inside the combat loop instead of in a separate lesson screen.",
+    },
     title: "JLPT Quest",
     color: "lime",
     tagline: "Japanese-learning battle game · Alpha 1.0",
@@ -164,7 +182,13 @@ export const featured = [
     spotlight: {
       label: "TOOL SPOTLIGHT",
       title: "StoryStage",
-      text: "The node-based story editor I built for the game's scenes. It lives as its own Unity module with no JLPT Quest dependencies, so writers can build a branching scene without touching code.",
+      text: "I built StoryStage to make branching dialogue and visual staging easier to manage together. Writers can see where choices lead and preview the scene as they work.",
+      story: {
+        title: "Keeping the script and staging in one place",
+        challenge: "I enjoy visual novels, and I wanted the narrative in JLPT Quest to be more than plain dialogue. Once choices, character poses and other staging cues come together, it becomes harder to follow how a scene will play.",
+        approach: "I built a node-based graph with live stage previews, six node types and over 30 staging cues. Story memory handles conditions and branching. I kept the editor as its own Unity module, without JLPT Quest dependencies, so the scene can be built without editing gameplay code.",
+        outcome: "StoryStage can author and play branching scenes. The editor screenshot and in-game recording below show the same showcase scene, so you can see how the tool connects the script to the final presentation.",
+      },
       points: [
         "Six node types (Dialogue, Choice, Condition, Actions, Checkpoint, End) on a zoomable graph, with a live stage thumbnail on every card.",
         "30+ staging cues per line, such as Enter, Jump, Emote, Flash, Camera shake and Music, each timed before, during or after the text.",
@@ -181,6 +205,12 @@ export const featured = [
   },
   {
     id: "obelisk",
+    story: {
+      title: "Adapting when the VR platform changed",
+      challenge: "This was my three-month final-year project and my first major collaboration with art students. Halfway through development, COVID-19 forced us to switch from PS4 VR to Oculus Quest.",
+      approach: "As team leader and programming lead, I helped re-scope the game around the new target. I worked on Oculus VR implementation, input handling, grid-based interactions and shaders, and coordinated with the artists to bring their work into VR.",
+      outcome: "We adapted the project to Oculus Quest, keeping the core VR interactions and visual work in the project. Gameplay videos and project files are linked below.",
+    },
     title: "Obelisk",
     color: "cyan",
     tagline: "VR game · Final Year Project",
@@ -190,7 +220,7 @@ export const featured = [
     idea:
       "A VR game made with artists and designers. Midway, COVID-19 forced us off PlayStation VR, so we moved it to Oculus Quest.",
     design: [
-      "Led the team through the platform pivot and re-scoped the game to still ship on time.",
+      "Led the team through the platform pivot and re-scoped the game around the new platform.",
       "Coordinated with artists to get their work into VR looking right.",
     ],
     code: ["Built VR input handling, grid-based interactions and custom shaders for Oculus Quest."],
@@ -224,6 +254,12 @@ export const projects = [
   },
   {
     id: "knossos",
+    story: {
+      title: "Balancing a dungeon that changes every run",
+      challenge: "For this solo project, generating a different layout each time was only half the problem. I also wanted the player to have a sense of progression instead of facing an unpredictable difficulty curve.",
+      approach: "I connected up to 30 rooms procedurally and scaled enemy difficulty using distance from the spawn point. Through playtesting, I tuned rewards against dungeon depth to give the player a reason to weigh the risk of exploring further.",
+      outcome: "A playable procedural dungeon with a rule-based difficulty ramp and rewards that change with depth. I handled the design, programming and artwork myself.",
+    },
     title: "Dungeon of Knossos",
     category: "Game Design",
     also: ["Games"],
@@ -240,6 +276,12 @@ export const projects = [
   },
   {
     id: "pairshare",
+    story: {
+      title: "Giving people a reason to start talking",
+      challenge: "Networking events can be awkward when students do not know how to start a conversation with industry professionals. We wanted to make the first interaction feel more natural.",
+      approach: "We interviewed users and created personas and journey maps, then designed paired question cards to give both sides something specific to talk about. We refined the game through playtesting.",
+      outcome: "A card-game design for career fairs and meetups, with a physical conversation mechanic rather than a list of networking tips. The video and Figma files show the design.",
+    },
     title: "Pair & Share",
     category: "Game Design",
     image: pairImg,
@@ -370,8 +412,8 @@ export const questLog = [
   {
     title: "Intern - Robotics (Simulation) & Data Fusion",
     org: "Home Team Science & Technology Agency (HTX)",
-    period: "May 2026 - Apr 2027",
-    text: "Building interactive simulations that help the Ministry of Home Affairs visualise and communicate new concepts and ideas. Leading my own capstone project, which has been showcased during high-profile visits including ministers, while also delivering a range of small and medium-sized projects. An 11-month placement under SIT's Integrated Work Study Programme (IWSP).",
+    period: "May 2026 - Present (expected Apr 2027)",
+    text: "The challenge in my work-study is making complex concepts easier to understand through interactive experiences. I develop simulations for the Ministry of Home Affairs, leading my own capstone while working on other small and medium-sized projects. The capstone has been demonstrated during high-profile visits, including to ministers. It is an 11-month SIT Integrated Work Study Programme (IWSP) placement.",
   },
   {
     title: "Facilitator - Introduction to Game Design for Secondary School Students",
@@ -389,7 +431,7 @@ export const questLog = [
     title: "Software Engineer Intern",
     org: "YJP Surveyors",
     period: "Jun - Aug 2020",
-    text: "Built a HoloLens mixed-reality app in Unity that shows pipes hidden behind walls and floors, with voice control and LiDAR point clouds. The prototype was commended for its effectiveness.",
+    text: "Surveyors needed a way to visualise infrastructure hidden behind walls and floors without constantly using their hands. I built a Unity HoloLens mixed-reality app using LiDAR point clouds to visualise hidden pipes and voice control for hands-free interaction. The company commended the working prototype for its effectiveness.",
   },
   {
     title: "B.Sc. (Hons) Interactive Media & Game Development",

@@ -214,6 +214,21 @@ em { font-style: normal; color: var(--yellow); }
 .case__list li { position: relative; padding-left: 18px; font-size: 15px; color: var(--soft); line-height: 1.5; }
 .case__list li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 7px; height: 7px; border-radius: 2px; background: var(--line-2); transform: rotate(45deg); }
 
+
+/* ---------- Project design stories ---------- */
+.design-story { border-left: 3px solid var(--c, var(--cyan)); border-radius: 0 12px 12px 0; background: var(--panel); padding: 17px 20px; margin: 0 0 16px; min-width: 0; }
+.design-story__title { font-size: 19px; line-height: 1.25; color: var(--text); margin: 0 0 15px; font-weight: 700; letter-spacing: -0.015em; }
+.design-story__steps { display: grid; gap: 13px; margin: 0; }
+.design-story__steps dt { font-size: 13px; font-weight: 700; color: var(--c, var(--cyan)); margin-bottom: 3px; }
+.design-story__steps dd { font-size: 15.5px; line-height: 1.5; color: var(--soft); margin: 0; }
+.project-details { margin: 0 0 18px; }
+.project-details > summary { color: var(--soft); font-weight: 600; font-size: 15px; cursor: pointer; padding: 9px 0; }
+.project-details > summary:hover, .project-details[open] > summary { color: var(--c, var(--cyan)); }
+.project-details > summary:focus-visible { outline: 2px solid var(--c, var(--cyan)); outline-offset: 3px; border-radius: 3px; }
+.project-details > .case__split, .project-details > .case__list { margin-top: 12px; margin-bottom: 0; }
+.spotlight__points, .case__body { min-width: 0; }
+.spotlight__points .project-details { margin-bottom: 0; }
+
 .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 0 22px; padding: 0; list-style: none; }
 .tags li { font-size: 13.5px; font-weight: 500; padding: 4px 11px; border-radius: 999px; background: var(--panel-2); color: var(--soft); border: 1px solid var(--line); }
 .tags--cyan li { border-color: rgba(62, 224, 207, 0.3); }
