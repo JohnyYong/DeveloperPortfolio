@@ -160,11 +160,11 @@ function SectionHead({ world, title, sub }) {
 }
 
 // Screenshots dealt out like a hand of cards. Hover or tap one to pull it to the front.
-function CardFan({ items }) {
+function CardFan({ items, wide }) {
   const [active, setActive] = useState(0);
   const mid = (items.length - 1) / 2;
   return (
-    <div className="fan">
+    <div className={`fan ${wide ? "fan--wide" : ""}`}>
       <div className="fan__deck">
         {items.map((g, i) => (
           <button
@@ -290,7 +290,7 @@ export function Featured() {
                 <Tags items={p.tech} />
                 <Links links={p.links} />
               </div>
-              {p.gallery?.length > 0 && <CardFan items={p.gallery} />}
+              {p.gallery?.length > 0 && <CardFan items={p.gallery} wide={p.galleryWide} />}
               {p.spotlight && <Spotlight s={p.spotlight} />}
             </article>
           ))}
@@ -314,7 +314,7 @@ export function Projects() {
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", onKey); };
   }, [active]);
 
-  const catColor = (c) => ({ Games: "yellow", "Game Design": "pink", "AI & Tech": "cyan" }[c] || "cyan");
+  const catColor = (c) => ({ Games: "yellow", "Game Design": "pink", VR: "lime", "AI & Tech": "cyan" }[c] || "cyan");
 
   return (
     <section className="section section--alt" id="more">
@@ -339,7 +339,7 @@ export function Projects() {
               </div>
             </button>
           ))}
-          {(cat === "All" || cat === "AI & Tech") && (
+          {(cat === "All" || cat === "AI & Tech" || cat === "VR") && (
             <div className="card card--locked" aria-label="Coming soon">
               <div className="locked__art" aria-hidden="true">
                 <span className="locked__lock">🔒</span>

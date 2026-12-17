@@ -18,6 +18,13 @@ import mlVid from "./assets/media/ML-Agent.mp4";
 import pairImg from "./assets/media/PairShare.webp";
 import companionImg from "./assets/media/AICompanion.svg";
 import photoImg from "./assets/media/Johny.webp";
+import amPoster from "./assets/media/asteriousmaze/poster.webp";
+import amClip from "./assets/media/asteriousmaze/clip.mp4";
+import amCave from "./assets/media/asteriousmaze/shot-cave.webp";
+import amCrystal from "./assets/media/asteriousmaze/shot-crystal.webp";
+import amFrost from "./assets/media/asteriousmaze/shot-frost.webp";
+import amFireball from "./assets/media/asteriousmaze/shot-fireball.webp";
+import amMinotaur from "./assets/media/asteriousmaze/shot-minotaur.webp";
 
 // JLPTQuest media lives in assets/media/jlptquest/ (poster.webp, clip.mp4, shot-*.webp). Missing files are skipped.
 const jqFiles = import.meta.glob("./assets/media/jlptquest/*", { eager: true, import: "default" });
@@ -40,7 +47,7 @@ export const profile = {
 export const roles = ["Game Designer", "Game Programmer", "Systems Tinkerer", "Software Developer", "JRPG Enjoyer", "The One Who Steps Up"];
 
 export const stats = [
-  { value: "12", label: "games, tools & AI projects made" },
+  { value: "13", label: "games, tools & AI projects made" },
   { value: "9", label: "teammates led on a custom-engine game" },
   { value: "5+", label: "years designing & coding games in C, C++ & C#" },
   { value: "Top 4", label: "in a cohort-wide A* speed challenge" },
@@ -165,12 +172,12 @@ export const featured = [
     ],
     code: [
       "Built StoryStage, a node-based story editor and player for Unity (spotlight below).",
-      "Content pipeline from a Google Sheet into ScriptableObjects, with furigana markup rendered as ruby text in TextMeshPro.",
+      "Content pipeline from a Google Sheet into ScriptableObjects, with furigana markup rendered as ruby text.",
       "Learning engine that serves the least recently seen sentence, schedules reviews per grammar point and logs every answer.",
       "Game rules in plain C# with 200+ EditMode tests; MonoBehaviours only show things and pass input on.",
       "Layered parallax scenery with four times of day, Feel-driven hit feedback, and a Calm mode that tones down motion.",
     ],
-    tech: ["Unity 6", "C#", "URP 2D", "TextMeshPro", "Feel", "Editor tooling", "Learning design"],
+    tech: ["Unity 6", "C#", "URP 2D", "Feel", "Editor tooling", "Learning design"],
     links: [{ label: "Source", href: "https://github.com/johny-yong/JLPTQuest" }],
     gallery: jqGallery([
       ["shot-home.webp", "Home: Ryū greets you and today's reviews wait"],
@@ -204,35 +211,47 @@ export const featured = [
     },
   },
   {
-    id: "obelisk",
+    id: "asteriousmaze",
     story: {
-      title: "Adapting when the VR platform changed",
-      challenge: "This was my three-month final-year project and my first major collaboration with art students. Halfway through development, COVID-19 forced us to switch from PS4 VR to Oculus Quest.",
-      approach: "As team leader and programming lead, I helped re-scope the game around the new target. I worked on Oculus VR implementation, input handling, grid-based interactions and shaders, and coordinated with the artists to bring their work into VR.",
-      outcome: "We adapted the project to Oculus Quest, keeping the core VR interactions and visual work in the project. Gameplay videos and project files are linked below.",
+      title: "Designing a dungeon crawler for a CAVE",
+      challenge: "During my internship at HTX, I was working on a separate CAVE project when I realised the space is perfect for a dungeon crawler. A CAVE surrounds the player with projected walls, so a darkened dungeon and real spatial distance can carry the experience. The challenge was turning that idea into a game on my own.",
+      approach: "I built AsteriousMaze solo in Unity with MiddleVR. The player stands inside the CAVE with a sword in one hand and a shield in the other, and fights through dim corridors of skeletons, glowing orbs and crystals to reach a Minotaur boss.",
+      outcome: "A playable dungeon crawler running in the CAVE. The clip pairs the game view with a recording of me playing inside it.",
     },
-    title: "Obelisk",
+    title: "AsteriousMaze",
     color: "cyan",
-    tagline: "VR game · Final Year Project",
-    meta: ["Unity VR", "Multi-discipline team", "3 months"],
-    role: "Team Leader · Programming Lead",
-    image: obeliskImg,
+    tagline: "CAVE dungeon crawler · Solo project",
+    meta: ["Unity · MiddleVR", "Solo project", "Made at HTX"],
+    role: "Solo developer · Game Design & Programming",
+    image: amPoster,
+    video: amClip,
     idea:
-      "A VR game made with artists and designers. Midway, COVID-19 forced us off PlayStation VR, so we moved it to Oculus Quest.",
+      "A sword-and-shield dungeon crawler for a CAVE, the room-sized projection system I work with at HTX. It is built around the CAVE's darkness and real sense of distance, with the dungeon projected on the walls all around you.",
     design: [
-      "Led the team through the platform pivot and re-scoped the game around the new platform.",
-      "Coordinated with artists to get their work into VR looking right.",
+      "Built the game around the CAVE's strengths: a darkened dungeon and real spatial distance, with the walls projected around the player.",
+      "Gave the player a sword and a shield, each held with a tracked controller.",
+      "Crystals only break while you keep the blade on them, with a progress ring showing how close you are.",
+      "Skeletons, glowing orbs and fiery bursts build up to a Minotaur boss in a torch-lit hall.",
     ],
-    code: ["Built VR input handling, grid-based interactions and custom shaders for Oculus Quest."],
-    tech: ["Unity", "C#", "Oculus Quest", "PS4 Devkit", "Shaders"],
-    links: [
-      { label: "Gameplay videos", href: "https://www.youtube.com/playlist?list=PL9g68ppKwXMmE_Nh0aGJ9Th2hFns0YCvn" },
-      { label: "Project files", href: "https://drive.google.com/drive/u/0/folders/14Y1LOmjX-xWqlVCej7PvYdkGI0lrqGw8" },
+    code: [
+      "Built in Unity with MiddleVR for the CAVE's head tracking and wand input.",
+      "Sword and shield pickup: grab the hilt or the shield handle with a controller button and it follows your hand.",
+      "An in-game debug readout of tracking and combat values, such as blade tip speed and shield blocks, for tuning inside the CAVE.",
+    ],
+    tech: ["Unity", "MiddleVR", "CAVE", "Combat Design"],
+    links: [],
+    galleryWide: true,
+    gallery: [
+      { src: amCave, caption: "In the CAVE: the dungeon is projected on the walls around me" },
+      { src: amCrystal, caption: "Keep the blade on a crystal to break it" },
+      { src: amFrost, caption: "A skeleton among blue orbs, shield up" },
+      { src: amFireball, caption: "A fiery burst lights up the corridor" },
+      { src: amMinotaur, caption: "The Minotaur boss in its torch-lit hall" },
     ],
   },
 ];
 
-export const categories = ["All", "Game Design", "Games", "AI & Tech"];
+export const categories = ["All", "Game Design", "Games", "VR", "AI & Tech"];
 
 export const projects = [
   {
@@ -295,6 +314,31 @@ export const projects = [
     links: [
       { label: "Video", href: "https://youtu.be/8S3q4YANx48" },
       { label: "Figma", href: "https://www.figma.com/design/xhsGfj4xojf8BDrHD88ALz/UDE-Figma-board-game?node-id=6-27&node-type=canvas&t=GDC6kq1vbRVjVARo-0" },
+    ],
+  },
+  {
+    id: "obelisk",
+    story: {
+      title: "Adapting when the VR platform changed",
+      challenge: "This was my three-month final-year project and my first major collaboration with art students. Halfway through development, COVID-19 forced us to switch from PS4 VR to Oculus Quest.",
+      approach: "As team leader and programming lead, I helped re-scope the game around the new target. I worked on Oculus VR implementation, input handling, grid-based interactions and shaders, and coordinated with the artists to bring their work into VR.",
+      outcome: "We adapted the project to Oculus Quest, keeping the core VR interactions and visual work in the project. Gameplay videos and project files are linked below.",
+    },
+    title: "Obelisk",
+    category: "Games",
+    also: ["VR"],
+    image: obeliskImg,
+    summary: "My diploma final-year VR game, moved from PlayStation VR to Oculus Quest midway when COVID-19 hit.",
+    details: [
+      "Team Leader and Programming Lead on a 3-month project with artists and designers.",
+      "Led the team through the platform pivot and re-scoped the game around Oculus Quest.",
+      "Coordinated with artists to get their work into VR looking right.",
+      "Built VR input handling, grid-based interactions and custom shaders.",
+    ],
+    tech: ["Unity", "C#", "Oculus Quest", "PS4 Devkit", "Shaders"],
+    links: [
+      { label: "Gameplay videos", href: "https://www.youtube.com/playlist?list=PL9g68ppKwXMmE_Nh0aGJ9Th2hFns0YCvn" },
+      { label: "Project files", href: "https://drive.google.com/drive/u/0/folders/14Y1LOmjX-xWqlVCej7PvYdkGI0lrqGw8" },
     ],
   },
   {
@@ -467,6 +511,6 @@ export const sideQuests = [
 // Teaser for upcoming projects
 export const comingSoon = {
   title: "New levels unlocking",
-  text: "Projects built with Qt C++, CAVE immersive systems and Meta Quest 3 VR are on the way.",
-  tags: ["Qt (C++)", "CAVE", "Meta Quest 3"],
+  text: "Projects built with Qt C++ and Meta Quest 3 VR are on the way.",
+  tags: ["Qt (C++)", "Meta Quest 3"],
 };
