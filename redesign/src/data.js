@@ -25,6 +25,17 @@ import amCrystal from "./assets/media/asteriousmaze/shot-crystal.webp";
 import amFrost from "./assets/media/asteriousmaze/shot-frost.webp";
 import amFireball from "./assets/media/asteriousmaze/shot-fireball.webp";
 import amMinotaur from "./assets/media/asteriousmaze/shot-minotaur.webp";
+import uavPoster from "./assets/media/uavsim/poster.webp";
+import uavSetup from "./assets/media/uavsim/shot-setup.webp";
+import uavClip from "./assets/media/uavsim/clip.mp4";
+import uavLoading from "./assets/media/uavsim/shot-loading.jpg";
+import sddStory from "./assets/media/sevendays/shot-story.webp";
+import sddTown from "./assets/media/sevendays/shot-town.webp";
+import sddBattle from "./assets/media/sevendays/shot-battle.webp";
+import sddDungeon from "./assets/media/sevendays/shot-dungeon.webp";
+import uavThermal from "./assets/media/uavsim/shot-thermal.webp";
+import uavEstate from "./assets/media/uavsim/shot-estate.webp";
+import uavExtinguish from "./assets/media/uavsim/shot-extinguish.webp";
 
 // JLPTQuest media lives in assets/media/jlptquest/ (poster.webp, clip.mp4, shot-*.webp). Missing files are skipped.
 const jqFiles = import.meta.glob("./assets/media/jlptquest/*", { eager: true, import: "default" });
@@ -44,10 +55,10 @@ export const profile = {
 };
 
 // Shown as a rotating "class" under the name
-export const roles = ["Game Designer", "Game Programmer", "Systems Tinkerer", "Software Developer", "JRPG Enjoyer", "The One Who Steps Up"];
+export const roles = ["Game Designer", "Game Programmer", "Simulation Developer", "Systems Tinkerer", "Software Developer", "JRPG Enjoyer", "The One Who Steps Up"];
 
 export const stats = [
-  { value: "13", label: "games, tools & AI projects made" },
+  { value: "14", label: "games, simulations, tools & AI projects made" },
   { value: "9", label: "teammates led on a custom-engine game" },
   { value: "5+", label: "years designing & coding games in C, C++ & C#" },
   { value: "Top 4", label: "in a cohort-wide A* speed challenge" },
@@ -113,36 +124,56 @@ export const featured = [
       { label: "Trailer", href: "https://youtu.be/d2Obr4utO-M" },
       { label: "Design doc", href: "https://docs.google.com/document/d/1Bq7xqoVvmplbCi_3JAHKzpNqRExupJ-rQlOlxsyuoY4/edit?usp=sharing" },
     ],
+    galleryWide: true,
+    gallery: [
+      { src: sddStory, caption: "Town choices: tally marks and replies on the shrine poster work like a social feed" },
+      { src: sddTown, caption: "Town map: seven days, three time slots, and only so many visits" },
+      { src: sddBattle, caption: "Card battle: you fight the Grudge, never the person" },
+      { src: sddDungeon, caption: "Dungeon path: face-down cards hide what lies ahead" },
+    ],
   },
   {
-    id: "grabity",
+    id: "uavsim",
     story: {
-      title: "Developing the game while building its engine",
-      challenge: "With nine people working on a survival game and a custom C++ engine at the same time, we had to balance gameplay development with the systems needed to support it.",
-      approach: "As Product Manager, I owned our roadmap, scope and milestones while helping lead gameplay development. I also built core engine systems and documented them so that the engine was easier for the team to work with.",
-      outcome: "The result is a physics-driven survival game running on our own engine, with a working editor, audio and entity systems, and documentation that can be viewed online.",
+      title: "Making a drone simulation believable and hands-off",
+      challenge: "SCDF officers need to read a simulated fire the way they would on site, and the platform also has to support research on how people work with autonomous drone functions. The first versions flew in a simplified way, lit the room approximately and had no way to hand tasks to the drone.",
+      approach: "I rebuilt the flight model on cascaded controllers like real flight software, added voice commands and an auto-extinguish behaviour that any stick input cancels, and moved the platform to HDRP for physically based lighting. Speech and vision run locally, and the AI can only choose from a closed set of actions, so an unclear command does nothing instead of the wrong thing.",
+      outcome: "A platform that holds about 60 fps at 1080p on the High preset in a standalone build, with voice control, situation reports and autonomous firefighting. The capstone has been demonstrated during high-profile visits, including to ministers.",
     },
-    title: "Grabity",
+    title: "UAV Emergency Response Simulation",
     color: "yellow",
-    tagline: "Physics-driven top-down survival",
-    meta: ["Custom C++ engine", "Team of 9", "Sep 2024 - Apr 2025"],
-    role: "Product Manager · Gameplay & Engine Programmer",
-    image: grabityImg,
+    tagline: "Drone firefighting simulation · Capstone",
+    meta: ["Unity 6 · HDRP", "Capstone · HTX", "May 2026 - Apr 2027"],
+    role: "Capstone Developer · Simulation, Systems & AI Programmer",
+    image: uavSetup,
+    video: uavClip,
+    widescreen: true,
     idea:
-      "A survival game where physics is the core of the gameplay, running on an engine our team built from scratch.",
+      "Build a fire and victim scenario in an HDB apartment, then fly a customisable drone through it by stick or by voice. The drone describes what its camera sees in a situation report, switches to a thermal view and can put out fires on its own, so agencies can explore drone-assisted firefighting and how officers work alongside autonomy.",
     design: [
-      "Led core gameplay development, iterating rapidly with a 9-person team.",
-      "Owned the roadmap, scope and milestones as Product Manager.",
+      "Kept the pilot in charge: any stick input cancels an autonomous task immediately, so handing over and taking back control stays a real decision.",
+      "Wrote situation reports as a fixed radio-style schema with a confidence value, and forbade the model from inventing people or casualties.",
+      "Added a beginner mode after the realistic flight model made the drone hard to fly: half top speed, a 15 degree tilt limit and guard rails near walls, floor and ceiling.",
+      "Built a scenario editor for placing fires, victims and wind, so different officers can face the same conditions.",
+      "Added concept equipment (foam extinguisher, pellet launcher, window breaker) so the drone can be fitted more like an operational one.",
     ],
     code: [
-      "Built the Entity Component System, Game Object Factory and Tag/Layer Manager.",
-      "Wrote the FMOD audio system; the engine editor runs on ImGui.",
-      "Documented it all in MkDocs, published live on GitHub Pages.",
+      "Voice pipeline: Whisper speech-to-text, a Levenshtein phonetic matcher for common commands, and Qwen2.5-VL through Ollama for the rest, all running locally.",
+      "Quadcopter flight model with motor spool-up, cascaded velocity, tilt and rate controllers, ground effect, drag and a battery.",
+      "Autopilot with 3D A* over a voxel grid, and an auto-extinguish behaviour that picks a hover point from line-of-sight checks and a simulated foam arc.",
+      "Fire spread, voxel smoke and thermal imaging drawn by GPU ray-marching. Optimisation cut the volume draw from 3.9 ms to 2.5 ms and object placement from about 250 ms to 90 ms.",
+      "Moved the project from URP to HDRP: ported the custom smoke, fire and thermal shaders, added decals for scorch, soot and foam, and DLSS upscaling.",
+      "Voronoi mesh fracturing in C# for the breakable window.",
     ],
-    tech: ["C++", "OpenGL", "ECS", "FMOD", "ImGui", "Lua"],
-    links: [
-      { label: "Source", href: "https://github.com/JohnyYong/Grabity" },
-      { label: "Engine docs", href: "https://johnyyong.github.io/GrabityDocumentation/" },
+    tech: ["Unity 6", "HDRP", "C#", "HLSL", "Whisper", "Qwen2.5-VL", "A*", "Simulation"],
+    links: [],
+    galleryWide: true,
+    gallery: [
+      { src: uavLoading, caption: "HTX transition screen while the simulation loads" },
+      { src: uavPoster, caption: "Drone camera view: a room fire, with the thermal feed in the corner" },
+      { src: uavThermal, caption: "Thermal view: spot temperature and the hottest point in frame" },
+      { src: uavExtinguish, caption: "Auto-extinguish: fly to a hover point, spray, fire out" },
+      { src: uavEstate, caption: "The flat in its surrounding HDB estate, seen from outside the window" },
     ],
   },
   {
@@ -292,6 +323,32 @@ export const projects = [
     ],
     tech: ["Unity", "C#", "Procedural Generation", "Photoshop"],
     links: [{ label: "Source", href: "https://github.com/JohnyYong/DungeonOfKnossos" }],
+  },
+  {
+    id: "grabity",
+    story: {
+      title: "Developing the game while building its engine",
+      challenge: "With nine people working on a survival game and a custom C++ engine at the same time, we had to balance gameplay development with the systems needed to support it.",
+      approach: "As Product Manager, I owned our roadmap, scope and milestones while helping lead gameplay development. I also built core engine systems and documented them so that the engine was easier for the team to work with.",
+      outcome: "The result is a physics-driven survival game running on our own engine, with a working editor, audio and entity systems, and documentation that can be viewed online.",
+    },
+    title: "Grabity",
+    category: "Games",
+    period: "2024 - 2025",
+    image: grabityImg,
+    summary: "A physics-driven top-down survival game running on a custom C++ engine built by a team of nine.",
+    details: [
+      "Team of 9. I was Product Manager and also a gameplay and engine programmer.",
+      "Owned the roadmap, scope and milestones while helping lead core gameplay development.",
+      "Built the Entity Component System, Game Object Factory and Tag/Layer Manager.",
+      "Wrote the FMOD audio system; the engine editor runs on ImGui.",
+      "Documented the engine in MkDocs, published live on GitHub Pages.",
+    ],
+    tech: ["C++", "OpenGL", "ECS", "FMOD", "ImGui", "Lua"],
+    links: [
+      { label: "Source", href: "https://github.com/JohnyYong/Grabity" },
+      { label: "Engine docs", href: "https://johnyyong.github.io/GrabityDocumentation/" },
+    ],
   },
   {
     id: "pairshare",
@@ -481,12 +538,14 @@ export const questLog = [
     title: "B.Sc. (Hons) Interactive Media & Game Development",
     org: "DigiPen Institute of Technology / SIT",
     period: "2023 - 2027",
+    edu: true,
     text: "Engines, game AI, graphics and team game projects.",
   },
   {
     title: "Diploma in Game Development & Technology",
     org: "Nanyang Polytechnic",
     period: "2018 - 2021",
+    edu: true,
     text: "Led the VR Final Year Project, Obelisk.",
   },
 ];
@@ -494,18 +553,18 @@ export const questLog = [
 export const loadout = [
   { group: "Design", color: "pink", items: ["Systems design", "Narrative design", "Level design", "Combat design", "Difficulty tuning", "Game feel", "Playtesting", "UX research"] },
   { group: "Code", color: "cyan", items: ["C++", "C", "C#", "Python", "Lua", "JavaScript", "Java", "Kotlin"] },
-  { group: "Engines & frameworks", color: "cyan", items: ["Custom C++ engines", "Unity", "Unreal Engine", "OpenGL", "ImGui", "Qt (C++)", "Whisper"] },
+  { group: "Engines & frameworks", color: "cyan", items: ["Custom C++ engines", "Unity (URP & HDRP)", "Unreal Engine", "OpenGL", "ImGui", "Qt (C++)"] },
   { group: "Systems", color: "yellow", items: ["ECS", "Game AI", "Pathfinding", "Procedural generation", "Multiplayer (Photon, Forge)"] },
   { group: "XR", color: "lime", items: ["Meta Quest 3", "CAVE systems", "Oculus Quest", "PS4 VR", "HoloLens"] },
-  { group: "AI / ML", color: "cyan", items: ["LoRA fine-tuning", "RAG memory (ChromaDB)", "Voice cloning (GPT-SoVITS)", "Ollama", "Unity ML-Agents", "PyTorch"] },
+  { group: "AI / ML", color: "cyan", items: ["LoRA fine-tuning", "RAG memory (ChromaDB)", "Voice cloning (GPT-SoVITS)", "Ollama", "Whisper & Qwen2.5-VL (local)", "Unity ML-Agents", "PyTorch"] },
   { group: "Tools", color: "pink", items: ["Git", "GitHub Actions", "Docker", "Visual Studio", "Figma", "Photoshop", "Maya", "FMOD"] },
 ];
 
 export const sideQuests = [
   { icon: "⚔", text: "Playing JRPGs, then pulling apart why their systems work" },
   { icon: "✈", text: "Travelling and soaking up new cultures" },
-  { icon: "", text: "Light/Visual Novels and self-improvement books" },
-  { icon: "", text: "Developing Game AI and automation to speed up creative work" },
+  { icon: "✎", text: "Light/Visual Novels and self-improvement books" },
+  { icon: "⚙", text: "Developing Game AI and automation to speed up creative work" },
 ];
 
 // Teaser for upcoming projects

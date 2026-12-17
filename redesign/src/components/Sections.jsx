@@ -33,7 +33,7 @@ export function Nav() {
     on(); window.addEventListener("scroll", on, { passive: true });
     return () => window.removeEventListener("scroll", on);
   }, []);
-  const links = [["Games", "#games"], ["More", "#more"], ["Quest log", "#quests"], ["About", "#about"], ["Contact", "#contact"]];
+  const links = [["Featured", "#games"], ["More", "#more"], ["Quest log", "#quests"], ["About", "#about"], ["Contact", "#contact"]];
   return (
     <header className={`nav ${scrolled ? "nav--solid" : ""}`}>
       <div className="wrap nav__inner">
@@ -83,8 +83,8 @@ export function Hero() {
         </h1>
         <p className="hero__class reveal"><span className="pixel muted">CLASS:</span> <RotatingRole /></p>
         <p className="hero__lead reveal">
-          I'm a game designer who codes. I design the core loops, combat, levels and story beats that make a game <em>fun</em>,
-          then build them myself, from gameplay systems and game AI down to custom C++ engines.
+          I'm a game designer who codes, and I build simulations too. I design the core loops, combat, levels and story beats that make a game <em>fun</em>,
+          then build them myself, from gameplay systems and game AI to custom C++ engines and drone firefighting simulations.
         </p>
         <div className="hero__cta reveal">
           <a className="btn btn--start" href="#games"><span className="pixel">▶</span> Press start</a>
@@ -164,7 +164,7 @@ function CardFan({ items, wide }) {
   const [active, setActive] = useState(0);
   const mid = (items.length - 1) / 2;
   return (
-    <div className={`fan ${wide ? "fan--wide" : ""}`}>
+    <div className={`fan ${wide ? "fan--wide" : ""} ${items.length > 5 ? "fan--many" : ""}`}>
       <div className="fan__deck">
         {items.map((g, i) => (
           <button
@@ -253,14 +253,15 @@ export function Featured() {
   return (
     <section className="section" id="games">
       <div className="wrap">
-        <SectionHead world="WORLD 1 · FEATURED" title="Games I've helped bring to life" sub="The challenges behind each game, the decisions we made, and what I built." />
+        <SectionHead world="WORLD 1 · FEATURED" title="Projects I've helped bring to life" sub="The challenges behind each project, the decisions I made, and what I built." />
         <div className="cases">
           {featured.map((p, i) => (
             <article key={p.id} className={`case case--${p.color} reveal ${i % 2 ? "case--flip" : ""}`}>
+              <div className="case__main">
               <div className="case__visual">
                 <span className="case__level pixel">LV.{i + 1}</span>
                 {p.image
-                  ? <Media image={p.image} video={p.video} alt={`${p.title} preview`} className="case__media" />
+                  ? <Media image={p.image} video={p.video} alt={`${p.title} preview`} className={`case__media ${p.widescreen ? "case__media--169" : ""}`} />
                   : <div className="case__media case__media--empty pixel">COMING SOON</div>}
               </div>
               <div className="case__body">
@@ -288,7 +289,8 @@ export function Featured() {
                   </div>
                 </details>
                 <Tags items={p.tech} />
-                <Links links={p.links} />
+                {p.links.length > 0 && <Links links={p.links} />}
+              </div>
               </div>
               {p.gallery?.length > 0 && <CardFan items={p.gallery} wide={p.galleryWide} />}
               {p.spotlight && <Spotlight s={p.spotlight} />}
@@ -395,7 +397,7 @@ export function Quests() {
           <ol className="quests">
             {questLog.map((q, i) => (
               <li key={q.title} className="quest reveal">
-                <span className={`quest__marker ${i < 2 ? "is-work" : ""}`} aria-hidden="true">{i < 2 ? "★" : "✎"}</span>
+                <span className={`quest__marker ${q.edu ? "" : "is-work"}`} aria-hidden="true">{q.edu ? "✎" : "★"}</span>
                 <p className="quest__period pixel">{q.period}</p>
                 <h3 className="quest__title">{q.title}</h3>
                 <p className="quest__org">{q.org}</p>
