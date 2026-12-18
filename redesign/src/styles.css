@@ -226,7 +226,11 @@ em { font-style: normal; color: var(--yellow); }
 
 /* ---------- Project design stories ---------- */
 .design-story { border-left: 3px solid var(--c, var(--cyan)); border-radius: 0 12px 12px 0; background: var(--panel); padding: 17px 20px; margin: 0 0 16px; min-width: 0; }
-.design-story__title { font-size: 19px; line-height: 1.25; color: var(--text); margin: 0 0 15px; font-weight: 700; letter-spacing: -0.015em; }
+.design-story__title { font-size: 19px; line-height: 1.25; color: var(--text); margin: 0; font-weight: 700; letter-spacing: -0.015em; cursor: pointer; }
+.design-story__title:hover { color: var(--c, var(--cyan)); }
+.design-story__title:focus-visible { outline: 2px solid var(--c, var(--cyan)); outline-offset: 3px; border-radius: 3px; }
+.design-story__title::marker { color: var(--c, var(--cyan)); }
+.design-story[open] > .design-story__title { margin-bottom: 15px; }
 .design-story__steps { display: grid; gap: 13px; margin: 0; }
 .design-story__steps dt { font-size: 13px; font-weight: 700; color: var(--c, var(--cyan)); margin-bottom: 3px; }
 .design-story__steps dd { font-size: 15.5px; line-height: 1.5; color: var(--soft); margin: 0; }

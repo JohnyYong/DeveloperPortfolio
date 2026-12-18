@@ -193,8 +193,8 @@ function CardFan({ items, wide }) {
 function DesignStory({ story }) {
   if (!story) return null;
   return (
-    <section className="design-story">
-      <h4 className="design-story__title">{story.title}</h4>
+    <details className="design-story">
+      <summary className="design-story__title">{story.title}</summary>
       <dl className="design-story__steps">
         {[
           ["Challenge", story.challenge],
@@ -207,7 +207,7 @@ function DesignStory({ story }) {
           </div>
         ))}
       </dl>
-    </section>
+    </details>
   );
 }
 
